@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic Retinopathy Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="brand">Diabetic Retinopathy Classification</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('prediction') }}">Prediction</a>
+        </div>
+    </div>
+
+    <!-- Hero Section - Eye Diagrams -->
+    <div class="hero-section">
+        <div class="eye-card">
+            <h2>Normal Eye</h2>
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;">
+                <!-- Eye outline -->
+                <ellipse cx="200" cy="150" rx="140" ry="100" fill="#fff3e0" stroke="#333" stroke-width="2"/>
+                <!-- Sclera label -->
+                <line x1="340" y1="110" x2="370" y2="80" stroke="#555" stroke-width="1"/>
+                <text x="340" y="75" font-size="10" fill="#333" font-weight="bold">SCLERA</text>
+                <!-- Iris -->
+                <circle cx="240" cy="150" r="40" fill="#8B4513" stroke="#333" stroke-width="1.5"/>
+                <text x="310" y="140" font-size="10" fill="#333" font-weight="bold">IRIS</text>
+                <line x1="280" y1="148" x2="310" y2="138" stroke="#555" stroke-width="1"/>
+                <!-- Pupil -->
+                <circle cx="240" cy="150" r="18" fill="#1a1a1a"/>
+                <text x="310" y="165" font-size="10" fill="#333" font-weight="bold">PUPIL</text>
+                <line x1="258" y1="155" x2="310" y2="163" stroke="#555" stroke-width="1"/>
+                <!-- Lens -->
+                <ellipse cx="220" cy="150" rx="20" ry="35" fill="rgba(173,216,230,0.4)" stroke="#666" stroke-width="1"/>
+                <line x1="60" y1="130" x2="95" y2="130" stroke="#555" stroke-width="1"/>
+                <text x="18" y="133" font-size="10" fill="#333" font-weight="bold">LENS</text>
+                <!-- Cornea -->
+                <path d="M 260 80 Q 300 150 260 220" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+                <line x1="60" y1="155" x2="95" y2="155" stroke="#555" stroke-width="1"/>
+                <text x="10" y="158" font-size="10" fill="#333" font-weight="bold">CORNEA</text>
+                <!-- Retina -->
+                <path d="M 60 70 Q 50 150 60 230" fill="none" stroke="#f44336" stroke-width="3"/>
+                <line x1="340" y1="200" x2="370" y2="220" stroke="#555" stroke-width="1"/>
+                <text x="340" y="235" font-size="10" fill="#333" font-weight="bold">RETINA</text>
+                <!-- Optic nerve -->
+                <rect x="50" y="130" width="15" height="40" rx="5" fill="#ffb74d" stroke="#333" stroke-width="1"/>
+                <line x1="57" y1="170" x2="57" y2="260" stroke="#ffb74d" stroke-width="4"/>
+                <text x="72" y="260" font-size="10" fill="#333" font-weight="bold">OPTIC NERVE</text>
+                <!-- Fovea -->
+                <circle cx="170" cy="150" r="5" fill="#ff5722"/>
+                <line x1="170" y1="145" x2="170" y2="70" stroke="#555" stroke-width="1"/>
+                <text x="148" y="65" font-size="10" fill="#333" font-weight="bold">FOVEA</text>
+                <!-- Blood vessels -->
+                <path d="M 80 130 Q 120 120 160 140" fill="none" stroke="#c62828" stroke-width="1.5"/>
+                <path d="M 80 170 Q 120 180 160 160" fill="none" stroke="#c62828" stroke-width="1.5"/>
+                <text x="100" y="210" font-size="9" fill="#333" font-weight="bold">CENTRAL RETINAL</text>
+                <text x="105" y="222" font-size="9" fill="#333" font-weight="bold">ARTERY AND VEIN</text>
+            </svg>
+        </div>
+
+        <div class="eye-card">
+            <h2>Diabetic Retinopathy</h2>
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;">
+                <!-- Eye outline -->
+                <ellipse cx="200" cy="150" rx="140" ry="100" fill="#fff3e0" stroke="#333" stroke-width="2"/>
+                <!-- Iris -->
+                <circle cx="240" cy="150" r="40" fill="#8B4513" stroke="#333" stroke-width="1.5"/>
+                <!-- Pupil -->
+                <circle cx="240" cy="150" r="18" fill="#1a1a1a"/>
+                <!-- Lens -->
+                <ellipse cx="220" cy="150" rx="20" ry="35" fill="rgba(173,216,230,0.4)" stroke="#666" stroke-width="1"/>
+                <!-- Cornea -->
+                <path d="M 260 80 Q 300 150 260 220" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+                <!-- Retina with damage -->
+                <path d="M 60 70 Q 50 150 60 230" fill="none" stroke="#f44336" stroke-width="3"/>
+                <!-- Cotton Wool Spots -->
+                <circle cx="100" cy="110" r="8" fill="#ffecb3" stroke="#ffa000" stroke-width="1"/>
+                <circle cx="120" cy="95" r="5" fill="#ffecb3" stroke="#ffa000" stroke-width="1"/>
+                <line x1="128" y1="93" x2="370" y2="70" stroke="#555" stroke-width="1"/>
+                <text x="300" y="65" font-size="10" fill="#333" font-weight="bold">"COTTON WOOL" SPOTS</text>
+                <!-- Aneurysm -->
+                <circle cx="140" cy="130" r="4" fill="#d32f2f"/>
+                <circle cx="150" cy="125" r="3" fill="#d32f2f"/>
+                <circle cx="135" cy="140" r="3" fill="#d32f2f"/>
+                <line x1="155" y1="123" x2="370" y2="100" stroke="#555" stroke-width="1"/>
+                <text x="330" y="95" font-size="10" fill="#333" font-weight="bold">ANEURYSM</text>
+                <!-- Abnormal Growth of Blood Vessels -->
+                <path d="M 90 140 Q 110 135 120 150 Q 130 160 110 165 Q 95 170 100 155" fill="none" stroke="#b71c1c" stroke-width="1.5"/>
+                <path d="M 95 155 Q 115 145 130 155" fill="none" stroke="#b71c1c" stroke-width="1"/>
+                <line x1="135" y1="155" x2="370" y2="130" stroke="#555" stroke-width="1"/>
+                <text x="302" y="120" font-size="10" fill="#333" font-weight="bold">ABNORMAL GROWTH</text>
+                <text x="302" y="133" font-size="10" fill="#333" font-weight="bold">OF BLOOD VESSELS</text>
+                <!-- Hemorrhages -->
+                <ellipse cx="110" cy="185" rx="12" ry="8" fill="rgba(211,47,47,0.5)" stroke="#c62828" stroke-width="1"/>
+                <ellipse cx="130" cy="190" rx="8" ry="6" fill="rgba(211,47,47,0.5)" stroke="#c62828" stroke-width="1"/>
+                <line x1="140" y1="188" x2="370" y2="175" stroke="#555" stroke-width="1"/>
+                <text x="320" y="170" font-size="10" fill="#333" font-weight="bold">HEMORRHAGES</text>
+                <!-- Hard Exudates -->
+                <circle cx="145" cy="170" r="5" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>
+                <circle cx="155" cy="175" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>
+                <circle cx="140" cy="200" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>
+                <line x1="160" y1="200" x2="370" y2="210" stroke="#555" stroke-width="1"/>
+                <text x="310" y="208" font-size="10" fill="#333" font-weight="bold">HARD EXUDATES</text>
+                <!-- Optic nerve -->
+                <rect x="50" y="130" width="15" height="40" rx="5" fill="#ffb74d" stroke="#333" stroke-width="1"/>
+                <line x1="57" y1="170" x2="57" y2="260" stroke="#ffb74d" stroke-width="4"/>
+                <!-- Blood vessels -->
+                <path d="M 80 130 Q 120 120 160 140" fill="none" stroke="#c62828" stroke-width="1.5"/>
+                <path d="M 80 170 Q 120 180 160 160" fill="none" stroke="#c62828" stroke-width="1.5"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- About Project -->
+    <div class="about-section">
+        <h2>About Project</h2>
+        <div class="about-columns">
+            <div class="about-col">
+                <h3>Problem:</h3>
+                <p>
+                    Diabetic Retinopathy (DR) is a common complication of diabetes mellitus, which causes lesions on the
+                    retina that affect vision. If it is not detected early, it can lead to blindness. Unfortunately, DR is not a
+                    reversible process, and treatment only sustains vision. DR early detection and treatment can significantly
+                    reduce the risk of vision loss. The manual diagnosis process of DR retina fundus images by
+                    ophthalmologists is time, effort and cost-consuming and prone to misdiagnosis unlike computer-aided
+                    diagnosis.
+                </p>
+            </div>
+            <div class="about-col">
+                <h3>Solution:</h3>
+                <p>
+                    In this project, we will be building a Transfer Learning model that can detect and classify types of Diabetic
+                    Retinopathy. A web application is integrated with the model, from where the user can upload a Diabetic
+                    Retinopathy (DR) image like Mild DR, Severe DR, etc., and see the analyzed results on the User Interface.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

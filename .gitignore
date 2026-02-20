@@ -1,0 +1,38 @@
+# Environment variables (contains API keys - never commit!)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Uploads (user-uploaded images)
+uploads/
+
+# User data
+users.json
+
+# Model files (large binary)
+model/*.h5
+
+# uv lock file
+uv.lock

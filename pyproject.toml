@@ -1,0 +1,14 @@
+[project]
+name = "early-detection-of-diabetic-retinopathy"
+version = "0.1.0"
+description = "Deep Learning Fundus Image Analysis for Early Detection of Diabetic Retinopathy"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "flask",
+    "tensorflow",
+    "numpy",
+    "pillow",
+    "ibmcloudant",
+    "python-dotenv",
+]

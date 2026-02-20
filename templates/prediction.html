@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic Retinopathy Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="brand">Diabetic Retinopathy Classification</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="prediction-container">
+        <!-- Upload Area -->
+        <form action="{{ url_for('prediction') }}" method="POST" enctype="multipart/form-data">
+            <div class="upload-area">
+                <div class="preview-circle" id="previewCircle">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="50" height="50"
+                        id="placeholderIcon">
+                        <circle cx="30" cy="30" r="28" fill="#ddd" stroke="#bbb" stroke-width="1" />
+                        <circle cx="30" cy="24" r="10" fill="#bbb" />
+                        <path d="M 12 48 Q 12 36 30 36 Q 48 36 48 48" fill="#bbb" />
+                    </svg>
+                    <img id="previewImg" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="upload-controls">
+                    <input type="file" name="image" accept="image/*" required id="imageInput"
+                        onchange="previewImage(this)">
+                    <button type="submit" class="btn-submit">Submit</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Prediction Result -->
+        <div class="prediction-result">
+            Diabetic Retinopathy Classification is : {{ prediction if prediction else '' }}
+        </div>
+
+        <!-- DR Level Reference Cards -->
+        <div class="dr-levels">
+            <!-- Level 0: No DR -->
+            <div class="dr-card">
+                <svg class="fundus-img" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="75" cy="75" r="74" fill="#D07030" />
+                    <circle cx="55" cy="75" r="18" fill="#F0A050" opacity="0.8" />
+                    <path d="M 55 75 Q 75 60 110 65" stroke="#8B2020" stroke-width="2" fill="none" />
+                    <path d="M 55 75 Q 75 90 110 85" stroke="#8B2020" stroke-width="2" fill="none" />
+                    <path d="M 55 75 Q 80 50 120 55" stroke="#8B2020" stroke-width="1.5" fill="none" />
+                    <path d="M 55 75 Q 80 100 120 95" stroke="#8B2020" stroke-width="1.5" fill="none" />
+                    <circle cx="75" cy="75" r="8" fill="#C06020" opacity="0.6" />
+                </svg>
+                <div class="level-label level-0">No disease visible</div>
+                <div class="level-desc">Normal healthy retina with no signs of DR</div>
+            </div>
+
+            <!-- Level 1: Mild NPDR -->
+            <div class="dr-card">
+                <svg class="fundus-img" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="75" cy="75" r="74" fill="#C06828" />
+                    <circle cx="55" cy="75" r="18" fill="#E89848" opacity="0.8" />
+                    <path d="M 55 75 Q 75 60 110 65" stroke="#8B2020" stroke-width="2" fill="none" />
+                    <path d="M 55 75 Q 75 90 110 85" stroke="#8B2020" stroke-width="2" fill="none" />
+                    <path d="M 55 75 Q 80 50 120 55" stroke="#8B2020" stroke-width="1.5" fill="none" />
+                    <path d="M 55 75 Q 80 100 120 95" stroke="#8B2020" stroke-width="1.5" fill="none" />
+                    <circle cx="75" cy="75" r="8" fill="#A05820" opacity="0.6" />
+                    <!-- Microaneurysms -->
+                    <circle cx="90" cy="60" r="3" fill="#FF3030" />
+                    <circle cx="100" cy="85" r="2.5" fill="#FF3030" />
+                    <circle cx="85" cy="95" r="2" fill="#FF3030" />
+                </svg>
+                <div class="level-label level-1">Mild nonproliferative diabetic retinopathy (NPDR)</div>
+                <div class="level-desc">Mild NPDR plus small microaneurysms</div>
+            </div>
+
+            <!-- Level 2: Moderate NPDR -->
+            <div class="dr-card">
+                <svg class="fundus-img" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="75" cy="75" r="74" fill="#B06020" />
+                    <circle cx="55" cy="75" r="18" fill="#D88840" opacity="0.8" />
+                    <path d="M 55 75 Q 75 60 110 65" stroke="#8B2020" stroke-width="2" fill="none" />
+                    <path d="M 55 75 Q 75 90 110 85" stroke="#8B2020" stroke-width="2" fill="none" />
+                    <circle cx="75" cy="75" r="8" fill="#904018" opacity="0.6" />
+                    <!-- More hemorrhages -->
+                    <circle cx="88" cy="58" r="4" fill="#CC2020" opacity="0.8" />
+                    <circle cx="100" cy="80" r="3.5" fill="#CC2020" opacity="0.8" />
+                    <circle cx="82" cy="95" r="3" fill="#CC2020" opacity="0.8" />
+                    <circle cx="95" cy="100" r="3" fill="#CC2020" opacity="0.6" />
+                    <!-- Hard exudates -->
+                    <circle cx="70" cy="55" r="3" fill="#FFD700" opacity="0.7" />
+                    <circle cx="90" cy="45" r="2.5" fill="#FFD700" opacity="0.7" />
+                    <circle cx="65" cy="100" r="2.5" fill="#FFD700" opacity="0.7" />
+                </svg>
+                <div class="level-label level-2">Moderate NPDR</div>
+                <div class="level-desc">Moderate NPDR with hemorrhages and exudates</div>
+            </div>
+
+            <!-- Level 3: Severe NPDR -->
+            <div class="dr-card">
+                <svg class="fundus-img" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="75" cy="75" r="74" fill="#A05818" />
+                    <circle cx="55" cy="75" r="18" fill="#C88030" opacity="0.7" />
+                    <path d="M 55 75 Q 75 60 110 65" stroke="#6B1010" stroke-width="2.5" fill="none" />
+                    <path d="M 55 75 Q 75 90 110 85" stroke="#6B1010" stroke-width="2.5" fill="none" />
+                    <circle cx="75" cy="75" r="10" fill="#803010" opacity="0.7" />
+                    <!-- Extensive hemorrhages -->
+                    <circle cx="85" cy="55" r="5" fill="#B01010" opacity="0.8" />
+                    <circle cx="100" cy="75" r="5" fill="#B01010" opacity="0.8" />
+                    <circle cx="80" cy="98" r="4.5" fill="#B01010" opacity="0.8" />
+                    <circle cx="105" cy="95" r="4" fill="#B01010" opacity="0.7" />
+                    <circle cx="95" cy="50" r="3.5" fill="#B01010" opacity="0.7" />
+                    <!-- Cotton wool spots -->
+                    <ellipse cx="70" cy="50" rx="6" ry="4" fill="#FFFFCC" opacity="0.6" />
+                    <ellipse cx="100" cy="105" rx="5" ry="3.5" fill="#FFFFCC" opacity="0.6" />
+                    <!-- Exudates -->
+                    <circle cx="65" cy="95" r="3" fill="#FFD700" opacity="0.8" />
+                    <circle cx="90" cy="112" r="2.5" fill="#FFD700" opacity="0.8" />
+                </svg>
+                <div class="level-label level-3">Severe NPDR</div>
+                <div class="level-desc">Severe NPDR with extensive hemorrhages and cotton wool spots</div>
+            </div>
+
+            <!-- Level 4: PDR -->
+            <div class="dr-card">
+                <svg class="fundus-img" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="75" cy="75" r="74" fill="#904810" />
+                    <circle cx="55" cy="75" r="18" fill="#B87028" opacity="0.6" />
+                    <path d="M 55 75 Q 75 58 115 60" stroke="#5B0808" stroke-width="3" fill="none" />
+                    <path d="M 55 75 Q 75 92 115 90" stroke="#5B0808" stroke-width="3" fill="none" />
+                    <circle cx="75" cy="75" r="12" fill="#702808" opacity="0.8" />
+                    <!-- Neovascularization -->
+                    <path d="M 60 60 Q 70 45 85 50 Q 95 40 105 50" stroke="#990000" stroke-width="1.5" fill="none" />
+                    <path d="M 70 55 Q 80 40 95 45" stroke="#990000" stroke-width="1" fill="none" />
+                    <path d="M 60 90 Q 75 110 95 105 Q 105 110 115 100" stroke="#990000" stroke-width="1.5"
+                        fill="none" />
+                    <path d="M 65 95 Q 80 115 100 108" stroke="#990000" stroke-width="1" fill="none" />
+                    <!-- Hemorrhages -->
+                    <circle cx="85" cy="50" r="6" fill="#900000" opacity="0.7" />
+                    <circle cx="100" cy="70" r="5" fill="#900000" opacity="0.7" />
+                    <circle cx="90" cy="100" r="5.5" fill="#900000" opacity="0.7" />
+                    <circle cx="70" cy="105" r="4" fill="#900000" opacity="0.6" />
+                    <circle cx="105" cy="55" r="4" fill="#900000" opacity="0.6" />
+                    <!-- Vitreous hemorrhage -->
+                    <circle cx="75" cy="75" r="30" fill="rgba(120,10,10,0.15)" />
+                </svg>
+                <div class="level-label level-4">PDR</div>
+                <div class="level-desc">Proliferative DR with new vessel growth (neovascularization)</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('previewImg').style.display = 'block';
+                    document.getElementById('placeholderIcon').style.display = 'none';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DR Login Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="brand">DR Login Page</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('login') }}" class="active">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="avatar avatar-teal">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="70" height="70">
+                    <!-- Hat -->
+                    <ellipse cx="40" cy="25" rx="22" ry="6" fill="#F5E6C8" />
+                    <rect x="24" y="12" width="32" height="15" rx="4" fill="#F5E6C8" />
+                    <!-- Face -->
+                    <circle cx="40" cy="42" r="18" fill="#F5D0A0" />
+                    <!-- Eyes -->
+                    <circle cx="33" cy="40" r="2.5" fill="#333" />
+                    <circle cx="47" cy="40" r="2.5" fill="#333" />
+                    <!-- Glasses -->
+                    <circle cx="33" cy="40" r="6" fill="none" stroke="#666" stroke-width="1.5" />
+                    <circle cx="47" cy="40" r="6" fill="none" stroke="#666" stroke-width="1.5" />
+                    <line x1="39" y1="40" x2="41" y2="40" stroke="#666" stroke-width="1.5" />
+                    <!-- Nose -->
+                    <circle cx="40" cy="46" r="2" fill="#E8B880" />
+                    <!-- Mustache -->
+                    <path d="M 32 51 Q 36 55 40 51 Q 44 55 48 51" fill="#C4904A" stroke="#C4904A" stroke-width="1.5" />
+                    <!-- Body -->
+                    <rect x="26" y="58" width="28" height="20" rx="4" fill="#3F51B5" />
+                    <!-- Overalls -->
+                    <rect x="30" y="62" width="20" height="16" rx="2" fill="#5C6BC0" />
+                </svg>
+            </div>
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <input type="email" name="email" placeholder="Enter registered email ID" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <button type="submit" class="btn-dark">Login</button>
+            </form>
+
+            {% if pred %}
+            <div class="message">{{ pred }}</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
